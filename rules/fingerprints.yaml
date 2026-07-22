@@ -1,0 +1,213 @@
+# Banner 指纹识别规则库
+# 与程序代码完全解耦，修改此文件即可更新识别规则，无需重新编译
+rules:
+  # ===== SSH =====
+  - name: OpenSSH
+    protocol: SSH
+    product: OpenSSH
+    keywords: ["SSH", "OpenSSH"]
+    banner_regex: 'SSH-.*OpenSSH'
+    version_regex: 'OpenSSH[_-]([\d.p]+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS|RHEL|FreeBSD)\b'
+    priority: 100
+    description: OpenSSH 远程服务
+
+  - name: Dropbear
+    protocol: SSH
+    product: Dropbear SSH
+    keywords: ["SSH", "dropbear"]
+    banner_regex: 'SSH-.*dropbear'
+    version_regex: 'dropbear[_-]([\d.]+)'
+    priority: 90
+    description: Dropbear SSH（常见于嵌入式设备）
+
+  # ===== HTTP =====
+  - name: nginx
+    protocol: HTTP
+    product: nginx
+    keywords: ["nginx"]
+    banner_regex: 'nginx'
+    version_regex: 'nginx/([\d.]+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS|Alpine)\b'
+    priority: 100
+    description: nginx Web 服务器
+
+  - name: Apache httpd
+    protocol: HTTP
+    product: Apache httpd
+    keywords: ["Apache"]
+    banner_regex: 'Apache'
+    version_regex: 'Apache/([\d.]+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS|Windows|Win32|Win64)\b'
+    priority: 100
+    description: Apache HTTP Server
+
+  - name: Jetty
+    protocol: HTTP
+    product: Jetty
+    keywords: ["Jetty"]
+    banner_regex: 'Jetty'
+    version_regex: 'Jetty\((\d+\.\d+\.\d+)'
+    priority: 80
+    description: Eclipse Jetty Web 服务器
+
+  - name: Tomcat
+    protocol: HTTP
+    product: Apache Tomcat
+    keywords: ["Apache-Coyote"]
+    banner_regex: 'Apache-Coyote'
+    version_regex: 'Apache-Coyote/([\d.]+)'
+    priority: 80
+    description: Apache Tomcat 应用服务器
+
+  - name: IIS
+    protocol: HTTP
+    product: Microsoft IIS
+    keywords: ["IIS", "Microsoft"]
+    banner_regex: 'Microsoft-IIS'
+    version_regex: 'Microsoft-IIS/([\d.]+)'
+    os_regex: '\b(Windows|Win32|Win64)\b'
+    priority: 90
+    description: Microsoft IIS Web 服务器
+
+  - name: Caddy
+    protocol: HTTP
+    product: Caddy
+    keywords: ["Caddy"]
+    banner_regex: 'Caddy'
+    version_regex: 'Caddy/([\d.]+)'
+    priority: 70
+    description: Caddy Web 服务器
+
+  # ===== MySQL =====
+  - name: MySQL
+    protocol: MySQL
+    product: MySQL
+    keywords: ["mysql"]
+    banner_regex: '(mysql_native_password|caching_sha2_password|mysql_clear_password)'
+    version_regex: '(\d+\.\d+\.\d+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS|Win32|Win64|Windows)\b'
+    priority: 100
+    description: MySQL 数据库
+
+  - name: MariaDB
+    protocol: MySQL
+    product: MariaDB
+    keywords: ["mariadb"]
+    banner_regex: 'mariadb'
+    version_regex: '(\d+\.\d+\.\d+)'
+    priority: 100
+    description: MariaDB 数据库
+
+  # ===== Redis =====
+  - name: Redis
+    protocol: Redis
+    product: Redis
+    keywords: ["redis", "-NOAUTH"]
+    banner_regex: '(redis|-NOAUTH|\+OK|-ERR)'
+    version_regex: 'redis_version:([\d.]+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS)\b'
+    priority: 100
+    description: Redis 缓存数据库
+
+  # ===== FTP =====
+  - name: vsftpd
+    protocol: FTP
+    product: vsftpd
+    keywords: ["vsftpd"]
+    banner_regex: 'vsftpd'
+    version_regex: 'vsftpd[ _-]?([\d.]+)'
+    os_regex: '\b(Ubuntu|Debian|CentOS)\b'
+    priority: 100
+    description: vsftpd FTP 服务
+
+  - name: ProFTPD
+    protocol: FTP
+    product: ProFTPD
+    keywords: ["ProFTPD"]
+    banner_regex: 'ProFTPD'
+    version_regex: 'ProFTPD[ _-]?([\d.a-z]+)'
+    priority: 90
+    description: ProFTPD FTP 服务
+
+  - name: FileZilla
+    protocol: FTP
+    product: FileZilla Server
+    keywords: ["FileZilla"]
+    banner_regex: 'FileZilla'
+    version_regex: 'FileZilla Server[ _-]?([\d.]+)'
+    priority: 80
+    description: FileZilla FTP 服务
+
+  # ===== 其他常见协议 =====
+  - name: PostgreSQL
+    protocol: PostgreSQL
+    product: PostgreSQL
+    keywords: ["PostgreSQL"]
+    banner_regex: 'PostgreSQL'
+    version_regex: 'PostgreSQL[ _-]?([\d.]+)'
+    priority: 90
+    description: PostgreSQL 数据库
+
+  - name: MongoDB
+    protocol: MongoDB
+    product: MongoDB
+    keywords: ["MongoDB"]
+    banner_regex: 'MongoDB'
+    version_regex: '(\d+\.\d+\.\d+)'
+    priority: 80
+    description: MongoDB 文档数据库
+
+  - name: SMTP Postfix
+    protocol: SMTP
+    product: Postfix
+    keywords: ["Postfix", "ESMTP"]
+    banner_regex: 'Postfix'
+    version_regex: 'Postfix[ _-]?([\d.]+)'
+    priority: 80
+    description: Postfix 邮件服务
+
+  - name: SMTP Exim
+    protocol: SMTP
+    product: Exim
+    keywords: ["Exim", "ESMTP"]
+    banner_regex: 'Exim'
+    version_regex: 'Exim[ _-]?([\d.]+)'
+    priority: 80
+    description: Exim 邮件服务
+
+  - name: VNC
+    protocol: VNC
+    product: VNC
+    keywords: ["RFB"]
+    banner_regex: 'RFB'
+    version_regex: 'RFB ([\d.]+)'
+    priority: 70
+    description: VNC 远程控制
+
+  - name: Memcached
+    protocol: Memcached
+    product: Memcached
+    keywords: ["memcached"]
+    banner_regex: 'memcached'
+    version_regex: '(\d+\.\d+\.\d+)'
+    priority: 70
+    description: Memcached 缓存服务
+
+  - name: Elasticsearch
+    protocol: Elasticsearch
+    product: Elasticsearch
+    keywords: ["elasticsearch"]
+    banner_regex: 'elasticsearch'
+    version_regex: '(\d+\.\d+\.\d+)'
+    priority: 80
+    description: Elasticsearch 搜索引擎
+
+  - name: SMB
+    protocol: SMB
+    product: Samba
+    keywords: ["Samba"]
+    banner_regex: 'Samba'
+    version_regex: 'Samba[ _-]?([\d.]+)'
+    priority: 70
+    description: Samba/SMB 文件共享

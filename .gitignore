@@ -1,0 +1,6 @@
+.idea/
+*.exe
+*.test
+banner-client
+banner-server
+/tmp/

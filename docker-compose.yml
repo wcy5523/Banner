@@ -1,0 +1,81 @@
+version: "3.8"
+
+# 生产级 Banner 指纹识别系统
+# 一键启动: docker-compose up -d
+# 客户端使用: go run ./cmd/client sample/scan_data.json
+#            或 docker compose -f docker-compose.yml -f docker-compose.client.yml run client
+
+services:
+  # ===== MySQL 数据库 =====
+  mysql:
+    image: mysql:8.0
+    container_name: banner-mysql
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+      - DAC_OVERRIDE
+    environment:
+      MYSQL_ROOT_PASSWORD: banner_root_2024
+      MYSQL_DATABASE: banner_fingerprint
+      MYSQL_USER: banner
+      MYSQL_PASSWORD: banner_sec_2024
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - banner-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pbanner_root_2024"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ===== Banner 指纹识别服务 =====
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: banner-server
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64M
+    environment:
+      DB_DSN: "banner:banner_sec_2024@tcp(mysql:3306)/banner_fingerprint?charset=utf8mb4&parseTime=True&loc=Local"
+      SERVER_PORT: "8080"
+    ports:
+      - "8080:8080"
+    networks:
+      - banner-net
+    depends_on:
+      mysql:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  banner-net:
+    driver: bridge
